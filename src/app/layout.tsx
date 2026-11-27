@@ -8,6 +8,10 @@ import "./globals.css";
 // JetBrains Mono for data.
 const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" });
 
+// The live-data backend. Connecting to it early (DNS + TLS while the page's
+// JavaScript downloads) saves several round trips on every first load.
+const convexUrl = process.env.NEXT_PUBLIC_CONVEX_URL;
+
 export const metadata: Metadata = {
   title: {
     default: "GIS Team KPI Performance Dashboard",
@@ -33,6 +37,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         className={`dark ${jetbrains.variable}`}
         style={{ colorScheme: "dark" }}
       >
+        <head>
+          {convexUrl && <link rel="preconnect" href={convexUrl} crossOrigin="" />}
+          {convexUrl && <link rel="dns-prefetch" href={convexUrl} />}
+        </head>
         <body className="min-h-screen bg-background font-sans text-foreground antialiased">
           <ConvexClientProvider>{children}</ConvexClientProvider>
         </body>

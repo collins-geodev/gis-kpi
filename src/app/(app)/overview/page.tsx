@@ -1,7 +1,8 @@
 "use client";
 
 import { errorMessage } from "@/lib/errors";
-import { useMutation, useQuery } from "convex/react";
+import { useMutation } from "convex/react";
+import { useQuery } from "convex-helpers/react/cache/hooks";
 import { api } from "@convex/_generated/api";
 import { useState } from "react";
 import Link from "next/link";

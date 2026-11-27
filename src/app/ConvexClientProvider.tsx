@@ -3,6 +3,7 @@
 import { ReactNode } from "react";
 import { ConvexReactClient } from "convex/react";
 import { ConvexAuthNextjsProvider } from "@convex-dev/auth/nextjs";
+import { ConvexQueryCacheProvider } from "convex-helpers/react/cache/provider";
 import { ThemeProvider } from "next-themes";
 
 const convexUrl = process.env.NEXT_PUBLIC_CONVEX_URL;
@@ -29,7 +30,12 @@ export function ConvexClientProvider({ children }: { children: ReactNode }) {
         storageKey="gis-kpi-theme"
         disableTransitionOnChange
       >
-        {children}
+        {/* Keeps each page's live query open for 10 minutes after you leave it,
+            so going back to a page shows its data at once instead of
+            re-fetching it from the US. */}
+        <ConvexQueryCacheProvider expiration={10 * 60_000} maxIdleEntries={60}>
+          {children}
+        </ConvexQueryCacheProvider>
       </ThemeProvider>
     </ConvexAuthNextjsProvider>
   );
