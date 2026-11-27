@@ -20,10 +20,13 @@ const convex = new ConvexReactClient(convexUrl ?? "https://placeholder.convex.cl
 export function ConvexClientProvider({ children }: { children: ReactNode }) {
   return (
     <ConvexAuthNextjsProvider client={convex}>
+      {/* Dark is the default for everyone. The OS setting is not followed, and the
+          new storage key resets choices saved under the previous theme. */}
       <ThemeProvider
         attribute="class"
         defaultTheme="dark"
-        enableSystem
+        enableSystem={false}
+        storageKey="gis-kpi-theme"
         disableTransitionOnChange
       >
         {children}

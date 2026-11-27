@@ -1,4 +1,3 @@
-import { Constellation } from "@/components/constellation";
 import { Sidebar } from "@/components/dashboard/sidebar";
 import { Topbar } from "@/components/dashboard/topbar";
 import { PoweredByGisTeam } from "@/components/powered-by-gis-team";
@@ -6,9 +5,7 @@ import { PoweredByGisTeam } from "@/components/powered-by-gis-team";
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="relative flex min-h-screen bg-background">
-      {/* Space backdrop: stars, constellation clusters, drifting light pools. */}
-      <div className="starfield" aria-hidden />
-      <Constellation />
+      {/* PipWise backdrop: blue and purple corner glows. */}
       <div className="aurora" aria-hidden />
       <Sidebar />
       <div className="relative z-10 flex min-w-0 flex-1 flex-col">

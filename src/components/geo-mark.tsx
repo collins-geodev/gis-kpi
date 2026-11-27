@@ -2,7 +2,7 @@ import { useId } from "react";
 
 /**
  * Brand mark: a graticule globe (meridian + parallels) with a location pin,
- * drawn in the portfolio's signature cyan → teal → violet gradient.
+ * drawn in the PipWise blue → purple gradient.
  */
 export function GeoMark({ className }: { className?: string }) {
   const id = useId();
@@ -18,9 +18,9 @@ export function GeoMark({ className }: { className?: string }) {
           y2="40"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stopColor="#22d3ee" />
-          <stop offset="0.5" stopColor="#2dd4bf" />
-          <stop offset="1" stopColor="#8b5cf6" />
+          <stop stopColor="#5297ff" />
+          <stop offset="0.5" stopColor="#7c6cf2" />
+          <stop offset="1" stopColor="#a747e3" />
         </linearGradient>
       </defs>
       {/* Globe with graticule */}
