@@ -14,6 +14,7 @@ import {
 import { PoweredByGisTeam } from "@/components/powered-by-gis-team";
 import { Loader2 } from "lucide-react";
 import { GeoMark } from "@/components/geo-mark";
+import { signInWasRefused } from "@/lib/framed-sign-in";
 
 /**
  * signIn / signUp: email + password.
@@ -33,6 +34,7 @@ export default function SignInPage() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
+  const [refused, setRefused] = useState(false);
 
   function switchFlow(next: Flow) {
     setError(null);
@@ -40,10 +42,20 @@ export default function SignInPage() {
     setFlow(next);
   }
 
+  async function openDashboard() {
+    if (await signInWasRefused()) {
+      setRefused(true);
+      setSubmitting(false);
+      return;
+    }
+    router.push("/overview");
+  }
+
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError(null);
     setInfo(null);
+    setRefused(false);
     setSubmitting(true);
     const form = new FormData(event.currentTarget);
     try {
@@ -63,12 +75,12 @@ export default function SignInPage() {
           newPassword: form.get("newPassword") as string,
           flow: "reset-verification",
         });
-        router.push("/overview");
+        await openDashboard();
         return;
       }
       form.set("flow", flow);
       await signIn("password", form);
-      router.push("/overview");
+      await openDashboard();
     } catch {
       setError(
         flow === "signIn"
@@ -191,6 +203,20 @@ export default function SignInPage() {
             {error && (
               <p role="alert" className="text-sm text-critical">
                 {error}
+              </p>
+            )}
+            {refused && (
+              <p role="alert" className="text-sm">
+                Your browser does not keep this sign-in inside another site.{" "}
+                <a
+                  href="/signin"
+                  target="_blank"
+                  rel="noopener"
+                  className="font-medium text-accent hover:underline"
+                >
+                  Open the dashboard in its own tab
+                </a>{" "}
+                and sign in there.
               </p>
             )}
             <Button type="submit" className="w-full" disabled={submitting}>

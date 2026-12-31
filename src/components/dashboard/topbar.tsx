@@ -9,6 +9,7 @@ import { Loader2, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { MobileNav } from "@/components/dashboard/mobile-nav";
 import { NotificationsBell } from "@/components/dashboard/notifications-bell";
 import { APP_ROLE_LABELS, type AppRole } from "@convex/lib/types";
 import { initials } from "@convex/lib/format";
@@ -33,8 +34,9 @@ export function Topbar() {
   }
 
   return (
-    <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-4 border-b border-border bg-background/80 px-6 backdrop-blur">
+    <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-2 border-b border-border bg-background/80 px-3 backdrop-blur sm:gap-4 sm:px-6">
       <div className="flex min-w-0 items-center gap-2">
+        <MobileNav />
         <span className="truncate text-sm font-medium">
           GIS Team · Technical Services
         </span>
